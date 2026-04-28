@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Game Pikachu Onet Connect – Tìm cặp hình giống nhau và kết nối chúng" />
+  <title>Pikachu – Onet Connect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ========== SCREEN: MENU ========== -->
+  <div id="screen-menu" class="screen active">
+    <div class="menu-bg"></div>
+    <div class="menu-content glass">
+      <div class="logo">
+        <span class="logo-pika">⚡ Pikachu</span>
+        <span class="logo-sub">Onet Connect</span>
+      </div>
+      <div id="menu-best-score" class="best-score">🏆 Kỷ lục: 0</div>
+      <div class="menu-buttons">
+        <button id="btn-new-game" class="btn btn-primary">🎮 Bắt đầu chơi</button>
+        <button id="btn-how-to" class="btn btn-secondary">📖 Hướng dẫn</button>
+        <button id="btn-mute-menu" class="btn btn-secondary btn-small" style="width: 100px; margin-top: 10px;">🔊 Nhạc</button>
+      </div>
+      <div class="difficulty-section">
+        <p class="label">Độ khó</p>
+        <div class="difficulty-group">
+          <button class="diff-btn active" data-diff="easy">Dễ (8×8)</button>
+          <button class="diff-btn" data-diff="medium">Vừa (10×10)</button>
+          <button class="diff-btn" data-diff="hard">Khó (12×12)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SCREEN: HOW TO PLAY ========== -->
+  <div id="screen-howto" class="screen">
+    <div class="menu-bg"></div>
+    <div class="howto-content glass">
+      <h2>📖 Cách chơi</h2>
+      <ul>
+        <li>🖱️ Click chọn hai ô có <strong>hình giống nhau</strong>.</li>
+        <li>🔗 Đường nối giữa hai ô không được gấp khúc quá <strong>2 lần</strong>.</li>
+        <li>✅ Kết nối thành công thì hai ô biến mất, bạn được cộng điểm.</li>
+        <li>⏱️ Hết thời gian hoặc hết nước đi thì game kết thúc.</li>
+        <li>🔀 Nút <em>Xáo trộn</em> giúp bạn khi bí nước đi.</li>
+      </ul>
+      <button id="btn-back" class="btn btn-primary">⬅ Quay lại</button>
+    </div>
+  </div>
+
+  <!-- ========== SCREEN: GAME ========== -->
+  <div id="screen-game" class="screen">
+    <div class="game-bg"></div>
+
+    <!-- HUD -->
+    <div class="hud glass">
+      <div class="hud-item">
+        <span class="hud-label">⏱ Thời gian</span>
+        <span id="hud-timer" class="hud-value">180</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">⭐ Điểm</span>
+        <span id="hud-score" class="hud-value">0</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">🧩 Còn lại</span>
+        <span id="hud-remain" class="hud-value">0</span>
+      </div>
+      <div id="hud-combo-wrapper" class="hud-item combo-wrapper">
+        <span class="hud-label">🔥 Combo</span>
+        <span id="hud-combo" class="hud-value">0</span>
+        <div class="combo-bar-bg">
+          <div id="combo-bar" class="combo-bar"></div>
+        </div>
+      </div>
+      <div class="hud-buttons">
+        <button id="btn-mute"    class="btn btn-small">🔊 Nhạc</button>
+        <button id="btn-shuffle" class="btn btn-small">🔀 Xáo</button>
+        <button id="btn-hint"    class="btn btn-small">💡 Gợi ý</button>
+        <button id="btn-menu"    class="btn btn-small btn-danger">🏠 Menu</button>
+      </div>
+    </div>
+
+    <!-- BOARD -->
+    <div class="board-wrapper">
+      <canvas id="path-canvas"></canvas>
+      <div id="board" class="board"></div>
+    </div>
+  </div>
+
+  <!-- ========== SCREEN: RESULT ========== -->
+  <div id="screen-result" class="screen">
+    <div class="menu-bg"></div>
+    <div class="result-content glass">
+      <div id="result-icon" class="result-icon">🏆</div>
+      <h2 id="result-title">Chiến thắng!</h2>
+      <p id="result-msg"></p>
+      <div class="result-stats">
+        <div class="stat-box">
+          <span class="stat-val" id="res-score">0</span>
+          <span class="stat-lbl">Điểm</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-val" id="res-time">0</span>
+          <span class="stat-lbl">Giây còn lại</span>
+        </div>
+      </div>
+      <div class="result-buttons">
+        <button id="btn-play-again" class="btn btn-primary">🔄 Chơi lại</button>
+        <button id="btn-to-menu"    class="btn btn-secondary">🏠 Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== OVERLAY: TOAST ========== -->
+  <div id="toast" class="toast"></div>
+
+  <script src="js/sound.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/board.js"></script>
+  <script src="js/pathfinding.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
